@@ -34,12 +34,16 @@ export async function submitPrediction(input: {
   // Market must be open.
   const { data: market } = await supabase
     .from("markets")
-    .select("id, status")
+    .select("id, status, closes_at")
     .eq("id", marketId)
     .maybeSingle();
   if (!market) return { error: "Market not found." };
   if (market.status !== "open") {
     return { error: "This market is closed for predictions." };
+  }
+  // Enforce the deadline immediately, regardless of when the close-cron runs.
+  if (new Date(market.closes_at).getTime() <= Date.now()) {
+    return { error: "This market has closed for predictions." };
   }
 
   // Option must belong to the market.
