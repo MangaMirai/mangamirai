@@ -17,6 +17,7 @@ const titles: Record<string, string> = {
   "/dashboard/leaderboard": "Leaderboard",
   "/dashboard/profile": "Profile",
   "/dashboard/settings": "Settings",
+  "/dashboard/suggest": "Suggest a Market",
 };
 
 export function DashboardHeader() {

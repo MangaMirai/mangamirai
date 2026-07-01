@@ -281,6 +281,33 @@ export async function fetchMyPicks(): Promise<MyPick[]> {
   });
 }
 
+// ── market suggestions (own) ─────────────────────────────
+export type MySuggestion = {
+  id: string;
+  title: string;
+  description: string | null;
+  category: MarketCategory;
+  status: string;
+  admin_note: string | null;
+  created_at: string;
+};
+
+export async function fetchMySuggestions(): Promise<MySuggestion[]> {
+  const supabase = createClient();
+  if (!supabase) return [];
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return [];
+  const { data, error } = await supabase
+    .from("market_suggestions")
+    .select("id, title, description, category, status, admin_note, created_at")
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false });
+  if (error || !data) return [];
+  return data as MySuggestion[];
+}
+
 // ── badges ───────────────────────────────────────────────
 export type EarnedBadge = { key: string; name: string; description: string | null; awarded_at: string };
 

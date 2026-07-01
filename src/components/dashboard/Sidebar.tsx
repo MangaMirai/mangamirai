@@ -89,7 +89,7 @@ export function Sidebar() {
             A small fee applies to eligible resolved markets. No subscription.
           </p>
           <Link
-            href="/dashboard/explore"
+            href="/dashboard/suggest"
             className="mt-2 inline-block text-xs font-medium underline underline-offset-2"
           >
             Suggest a market
