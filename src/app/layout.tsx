@@ -32,6 +32,10 @@ export const metadata: Metadata = {
     description: "Spoiler-safe manga prediction markets for fans.",
     type: "website",
   },
+  // Orynth site verification
+  other: {
+    "ory-verify": "orynth-82dbd1dc1422467180f6e3686e1d92af",
+  },
 };
 
 export default function RootLayout({
